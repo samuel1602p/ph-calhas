@@ -1,0 +1,23 @@
+{
+  "name": "PH Calhas.com - Orçamentos Rápidos",
+  "short_name": "PH Calhas",
+  "description": "Sistema interno de orçamentos rápidos para calhas, rufos e condutores",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#001A4D",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./assets/logo.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ]
+}

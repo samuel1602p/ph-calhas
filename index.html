@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#001A4D">
+  <meta name="description" content="PH Calhas.com - Sistema de Orçamentos Rápidos para Calhas, Rufos e Condutores">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PH Calhas">
+
+  <title>PH Calhas.com - Orçamentos Rápidos</title>
+
+  <!-- PWA Manifest & Icons -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="apple-touch-icon" href="assets/logo.svg">
+
+  <!-- Google Fonts: Inter e Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
+    rel="stylesheet">
+
+  <script>
+    // Limpar Service Workers e caches para garantir que o navegador sempre leia direto do executável
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        for (var i = 0; i < regs.length; i++) {
+          regs[i].unregister();
+        }
+      });
+    }
+    if ('caches' in window) {
+      caches.keys().then(function (names) {
+        for (var i = 0; i < names.length; i++) {
+          caches.delete(names[i]);
+        }
+      });
+    }
+  </script>
+
+  <!-- Estilos da Aplicação -->
+  <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+
+<body>
+
+  <!-- ========================================================================
+       1. Cabeçalho Principal (Header)
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-wrapper">
+        <div class="brand-logo-card" title="PH Calhas.com">
+          <img src="assets/logo.png" alt="PH Calhas.com" class="brand-logo-img">
+        </div>
+        <div class="brand-title-group">
+          <span class="brand-tagline">Orçamentos Rápidos</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. Navegação em Abas SPA (4 Telas Principais)
+       ======================================================================== -->
+  <nav class="nav-tabs-wrapper">
+    <ul class="nav-tabs" role="tablist">
+      <li>
+        <button class="tab-btn" data-tab="catalogo" role="tab" id="nav-btn-catalogo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Catálogo</span>
+        </button>
+      </li>
+      <li>
+        <button class="tab-btn active" data-tab="calculadora" role="tab" id="nav-btn-calculadora">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+            <line x1="8" y1="6" x2="16" y2="6"></line>
+            <line x1="16" y1="14" x2="16" y2="18"></line>
+            <path d="M16 10h.01"></path>
+            <path d="M12 10h.01"></path>
+            <path d="M8 10h.01"></path>
+            <path d="M12 14h.01"></path>
+            <path d="M8 14h.01"></path>
+            <path d="M12 18h.01"></path>
+            <path d="M8 18h.01"></path>
+          </svg>
+          <span>Calculadora</span>
+        </button>
+      </li>
+      <li>
+        <button class="tab-btn" data-tab="resumo" role="tab" id="nav-btn-resumo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span>Resumo</span>
+          <span class="badge-counter" id="badge-cart-count" data-count="0"></span>
+        </button>
+      </li>
+      <li>
+        <button class="tab-btn" data-tab="historico" role="tab" id="nav-btn-historico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Histórico</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ========================================================================
+       3. Conteúdo Principal das Telas
+       ======================================================================== -->
+  <main class="main-content">
+
+    <!-- ----------------------------------------------------------------------
+         Aba 1: Catálogo de Peças (Tabela Fixa Oficial)
+         ---------------------------------------------------------------------- -->
+    <section id="tab-catalogo" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            Catálogo Oficial de Peças
+          </h2>
+          <p class="section-subtitle">Tabela fixa de preços por metro para cortes, chapas, condutores e acessórios</p>
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="search-wrapper">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="catalog-search-input" class="input-control search-input"
+            placeholder="Buscar corte ou peça (ex: Corte 33, Chapa 28, PU)...">
+        </div>
+      </div>
+
+      <!-- Grid de Peças Agrupadas por Categoria -->
+      <div class="catalog-grid" id="catalog-grid">
+        <!-- Renderizado dinamicamente via app.js agrupado por categoria -->
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         Aba 2: Calculadora / Orçamento
+         ---------------------------------------------------------------------- -->
+    <section id="tab-calculadora" class="tab-pane active">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+              <line x1="8" y1="6" x2="16" y2="6"></line>
+            </svg>
+            Calculadora de Orçamento
+          </h2>
+          <p class="section-subtitle">Selecione a peça ou corte, informe a metragem/quantidade e veja o cálculo
+            instantâneo</p>
+        </div>
+      </div>
+
+      <div class="calculator-container">
+        <!-- Coluna Esquerda: Formulário de Seleção e Metros -->
+        <div class="calculator-left-col">
+          <div class="card piece-selector-card">
+            <h3 class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                </path>
+              </svg>
+              1. Selecione a Peça / Corte
+            </h3>
+
+            <div class="form-group">
+              <label class="form-label">Filtrar Categoria:</label>
+              <div class="category-pills-filter" id="calc-category-filter">
+                <button type="button" class="cat-pill-btn active" data-cat="all">Todas</button>
+                <button type="button" class="cat-pill-btn" data-cat="Galvanizado: Chapa 26">Galv. 26</button>
+                <button type="button" class="cat-pill-btn" data-cat="Galvanizado: Chapa 28">Galv. 28</button>
+                <button type="button" class="cat-pill-btn" data-cat="Galvalume: Chapa 28">Galvalume 28</button>
+                <button type="button" class="cat-pill-btn" data-cat="Condutor">Condutores</button>
+                <button type="button" class="cat-pill-btn" data-cat="Outros">Outros</button>
+              </div>
+
+              <label for="calc-piece-select" class="form-label" style="margin-top: 10px;">Item do Catálogo <span
+                  class="req">*</span></label>
+              <select id="calc-piece-select" class="input-control" style="font-weight: 600;">
+                <!-- Populado com <optgroup> por categoria via app.js -->
+              </select>
+            </div>
+
+            <!-- Preview da Peça Selecionada -->
+            <div class="selected-piece-preview" id="selected-piece-preview-box">
+              <div>
+                <div style="font-size: 0.75rem; color: #94A3B8; text-transform: uppercase; font-weight: 700;"
+                  id="preview-calc-category">Peça Selecionada</div>
+                <div class="preview-piece-name" id="preview-calc-name">Selecione uma peça</div>
+              </div>
+              <div class="preview-piece-price" id="preview-calc-price">R$ 0,00 / m</div>
+            </div>
+          </div>
+
+          <!-- Card de Metragem -->
+          <div class="card">
+            <h3 class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <line x1="2" y1="7" x2="2" y2="17"></line>
+                <line x1="22" y1="7" x2="22" y2="17"></line>
+              </svg>
+              2. Metragem Necessária
+            </h3>
+
+            <div class="form-group">
+              <label for="calc-meters-input" class="form-label">Comprimento em Metros (m) <span
+                  class="req">*</span></label>
+              <div class="meter-input-row">
+                <button type="button" class="meter-stepper-btn" onclick="adjustMeters(-1)"
+                  title="Diminuir 1m">-</button>
+                <input type="number" id="calc-meters-input" class="input-control" value="1" min="0.1" step="0.5"
+                  style="text-align: center; font-size: 1.3rem; font-weight: 800;">
+                <button type="button" class="meter-stepper-btn" onclick="adjustMeters(1)" title="Aumentar 1m">+</button>
+              </div>
+            </div>
+
+            <!-- Botões Rápidos de Incremento -->
+            <div>
+              <span
+                style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Atalhos
+                Rápidos:</span>
+              <div class="quick-chips-group">
+                <button type="button" class="chip-btn" onclick="setQuickMeters(1)">+ 1 m</button>
+                <button type="button" class="chip-btn" onclick="setQuickMeters(2)">+ 2 m</button>
+                <button type="button" class="chip-btn" onclick="setQuickMeters(3)">+ 3 m</button>
+                <button type="button" class="chip-btn" onclick="setQuickMeters(5)">+ 5 m</button>
+                <button type="button" class="chip-btn" onclick="setQuickMeters(10)">+ 10 m</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Box de Subtotal e Ação de Adicionar -->
+        <div class="calculator-right-col">
+          <div class="card" style="border-top: 4px solid var(--color-success); position: sticky; top: 140px;">
+            <h3 class="card-title" style="color: var(--color-success-dark);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Cálculo Instantâneo
+            </h3>
+
+            <!-- Caixa de Destaque do Subtotal da Peça -->
+            <div class="live-calc-box">
+              <div class="calc-formula-text" id="calc-formula-display">1 m × R$ 0,00</div>
+              <div class="calc-subtotal-value" id="calc-subtotal-display">R$ 0,00</div>
+              <span style="font-size: 0.78rem; font-weight: 700; color: #166534; text-transform: uppercase;">Subtotal
+                desta peça</span>
+            </div>
+
+            <!-- Botão Grande de Adicionar ao Pedido -->
+            <button type="button" id="btn-add-to-order" class="btn btn-primary btn-lg btn-block"
+              onclick="addItemToOrder()">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Adicionar ao Pedido
+            </button>
+
+            <button type="button" class="btn btn-outline btn-block" style="margin-top: 10px;"
+              onclick="switchTab('resumo')">
+              Ver Resumo do Pedido &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         Aba 3: Resumo do Pedido
+         ---------------------------------------------------------------------- -->
+    <section id="tab-resumo" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            Resumo do Pedido
+          </h2>
+          <p class="section-subtitle">Revise as peças adicionadas, identifique o cliente e conclua o orçamento</p>
+        </div>
+        <button class="btn btn-danger-outline btn-sm" onclick="clearCurrentOrder()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          Limpar Pedido
+        </button>
+      </div>
+
+      <div class="summary-container">
+        <!-- Identificação do Calheiro e Dados do Pedido -->
+        <div class="card customer-info-box">
+          <h3 class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Dados do Calheiro & Destino do Pedido
+          </h3>
+          <div class="customer-fields-grid">
+            <!-- Linha 1: Nome do Calheiro | CPF / CNPJ | Telefone / WhatsApp -->
+            <div class="form-group col-name">
+              <label for="summary-calheiro-name" class="form-label">Nome do Calheiro <span class="req">*</span></label>
+              <input type="text" id="summary-calheiro-name" class="input-control" placeholder="Ex: Reginaldo Jesus"
+                autocomplete="name">
+            </div>
+
+            <div class="form-group col-cpf">
+              <label for="summary-calheiro-cpf" class="form-label">CPF / CNPJ <span class="req">*</span></label>
+              <input type="text" id="summary-calheiro-cpf" class="input-control" placeholder="CPF ou CNPJ"
+                maxlength="18" autocomplete="off" inputmode="numeric">
+              <div id="cpf-validation-feedback" class="cpf-feedback"></div>
+            </div>
+
+            <div class="form-group col-phone">
+              <label for="summary-calheiro-phone" class="form-label">Telefone / WhatsApp (Opcional)</label>
+              <input type="tel" id="summary-calheiro-phone" class="input-control" placeholder="Ex: (14) 99677-4134">
+            </div>
+
+            <!-- Linha 2: CEP | Rua / Logradouro | Número -->
+            <div class="form-group col-cep">
+              <label for="summary-calheiro-cep" class="form-label">CEP <span class="req">*</span></label>
+              <input type="text" id="summary-calheiro-cep" class="input-control" placeholder="00000-000" maxlength="9"
+                autocomplete="postal-code" inputmode="numeric">
+              <div id="cep-validation-feedback" class="cep-feedback"></div>
+            </div>
+
+            <div class="form-group col-rua">
+              <label for="summary-calheiro-rua" class="form-label">Rua / Logradouro <span class="req">*</span></label>
+              <input type="text" id="summary-calheiro-rua" class="input-control"
+                placeholder="Ex: Rua dos Expedicionários">
+            </div>
+
+            <div class="form-group col-num">
+              <label for="summary-calheiro-numero" class="form-label">Número <span class="req">*</span></label>
+              <input type="text" id="summary-calheiro-numero" class="input-control" placeholder="Ex: 232">
+            </div>
+
+            <!-- Linha 3: Bairro | Cidade -->
+            <div class="form-group col-bairro">
+              <label for="summary-calheiro-bairro" class="form-label">Bairro <span class="req">*</span></label>
+              <input type="text" id="summary-calheiro-bairro" class="input-control" placeholder="Ex: Jardim América">
+            </div>
+
+            <div class="form-group col-cidade">
+              <label for="summary-calheiro-cidade" class="form-label">Cidade <span class="req">*</span></label>
+              <input type="text" id="summary-calheiro-cidade" class="input-control" placeholder="Ex: Ourinhos - SP">
+            </div>
+
+            <!-- Linha 4: Nome do Cliente do Calheiro (Destino) -->
+            <div class="form-group col-destino full-width">
+              <label for="summary-client-final-name" class="form-label">
+                Nome do Cliente do Calheiro
+                <span class="label-badge-optional">Destino das peças</span>
+              </label>
+              <input type="text" id="summary-client-final-name" class="input-control" placeholder="Ex: Carlos Andrade">
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista Detalhada de Itens -->
+        <div class="items-table-wrapper">
+          <div
+            style="padding: 14px 18px; background: var(--color-primary); color: #FFF; font-weight: 700; font-size: 0.95rem; display: flex; justify-content: space-between;">
+            <span>Peças no Orçamento Atual</span>
+            <span id="summary-items-count-badge" class="badge">0 itens</span>
+          </div>
+
+          <div class="order-items-list" id="order-items-list">
+            <!-- Populado via app.js -->
+          </div>
+
+          <!-- Empty State se não houver itens -->
+          <div class="empty-state" id="summary-empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <h3>Seu pedido está vazio</h3>
+            <p>Acesse a Calculadora de Orçamento para selecionar peças e calcular metragens.</p>
+            <button class="btn btn-primary" onclick="switchTab('calculadora')">Ir para Calculadora</button>
+          </div>
+        </div>
+
+        <!-- Seção: Modificadores de Preço (Desconto e Serviço Extra) -->
+        <div class="card order-modifiers-card" id="order-modifiers-card">
+          <div class="modifiers-header">
+            <h3 class="card-title" style="margin-bottom: 0;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+              Ajustes do Orçamento
+            </h3>
+            <span class="modifiers-badge">Descontos &amp; Adicionais</span>
+          </div>
+
+          <div class="modifiers-grid">
+            <!-- Modificador 1: Campo de Desconto com Seletor % / R$ -->
+            <div class="modifier-box discount-modifier-box">
+              <div class="modifier-box-header">
+                <label for="order-discount-value" class="modifier-label">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                  </svg>
+                  Desconto
+                </label>
+                <!-- Seletor de Tipo: % ou R$ -->
+                <div class="discount-type-toggle" role="radiogroup" aria-label="Tipo de Desconto">
+                  <button type="button" class="type-pill-btn active" id="btn-discount-percent" onclick="setDiscountType('percent')" title="Desconto em Porcentagem (%)">
+                    %
+                  </button>
+                  <button type="button" class="type-pill-btn" id="btn-discount-money" onclick="setDiscountType('money')" title="Desconto em Dinheiro (R$)">
+                    R$
+                  </button>
+                </div>
+              </div>
+
+              <div class="discount-input-wrapper">
+                <span class="discount-input-prefix" id="discount-symbol-prefix">%</span>
+                <input type="number" id="order-discount-value" class="input-control discount-input" placeholder="0" min="0" step="any" inputmode="decimal">
+              </div>
+
+              <div class="modifier-feedback" id="discount-calc-preview">Sem desconto aplicado</div>
+            </div>
+
+            <!-- Modificador 2: Serviço Extra (Fechar tampa da calha) -->
+            <div class="modifier-box service-modifier-box">
+              <div class="modifier-box-header">
+                <span class="modifier-label">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                  </svg>
+                  Serviço Adicional
+                </span>
+                <span class="service-fixed-price">+ R$ 25,00</span>
+              </div>
+
+              <label class="service-toggle-control" for="order-extra-service">
+                <div class="toggle-switch">
+                  <input type="checkbox" id="order-extra-service" onchange="toggleExtraService(this.checked)">
+                  <span class="toggle-slider"></span>
+                </div>
+                <div class="service-toggle-text">
+                  <strong>Fechar tampa da calha</strong>
+                  <span>Serviço adicional (+ R$ 25,00)</span>
+                </div>
+              </label>
+
+              <div class="modifier-feedback" id="service-calc-preview">Serviço não selecionado</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card de Destaque: Valor Total -->
+        <div class="grand-total-card">
+          <div class="grand-total-meta">
+            <div class="grand-total-label">Valor Total do Pedido</div>
+            <div class="grand-total-breakdown" id="summary-total-breakdown">Soma de todas as peças e metragens calculadas</div>
+          </div>
+          <div style="text-align: right;">
+            <div class="grand-total-amount" id="summary-grand-total">R$ 0,00</div>
+          </div>
+        </div>
+
+        <!-- Botões de Ação do Pedido -->
+        <div class="summary-actions-grid">
+          <button type="button" class="btn btn-success btn-lg btn-finalize-order" onclick="finalizeOrder()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Finalizar Pedido
+          </button>
+
+          <button type="button" class="btn btn-dark btn-lg" onclick="switchTab('calculadora')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Adicionar Mais Peças
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         Aba 4: Histórico de Pedidos
+         ---------------------------------------------------------------------- -->
+    <section id="tab-historico" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Histórico de Pedidos
+          </h2>
+          <p class="section-subtitle">Consulte pedidos salvos anteriormente, reenvie no WhatsApp ou consulte valores</p>
+        </div>
+      </div>
+
+      <!-- Barra de Estatísticas Rápidas -->
+      <div class="history-stats-bar">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-val" id="stat-total-orders">0</div>
+            <div class="stat-label">Pedidos Finalizados</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="background: var(--color-success-soft); color: var(--color-success);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-val" id="stat-total-revenue">R$ 0,00</div>
+            <div class="stat-label">Total Orçado Acumulado</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Pesquisa de Histórico -->
+      <div class="catalog-toolbar">
+        <div class="search-wrapper">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="history-search-input" class="input-control search-input"
+            placeholder="Buscar histórico por nome do cliente ou número do pedido...">
+        </div>
+      </div>
+
+      <!-- Lista de Pedidos -->
+      <div class="history-list" id="history-list">
+        <!-- Renderizado dinamicamente via app.js -->
+      </div>
+
+      <!-- Seção Discreta: Gerenciar Dados (Backup / Migração) -->
+      <div class="data-management-section">
+        <div class="data-management-info">
+          <h3 class="data-management-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+            Gerenciar Dados
+          </h3>
+          <p class="data-management-desc">Exporte seus pedidos para um arquivo seguro ou restaure um backup em outro computador.</p>
+        </div>
+
+        <div class="data-management-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportBackupData()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Exportar Backup
+          </button>
+
+          <button type="button" class="btn btn-outline btn-sm" onclick="triggerImportBackup()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            Importar Backup
+          </button>
+
+          <input type="file" id="backup-file-input" accept=".json,application/json" style="display: none;" onchange="handleImportBackupFile(event)">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       4. Rodapé Fixo em Tempo Real (Live Partial Total Panel)
+       ======================================================================== -->
+  <aside class="live-footer-panel" id="live-footer-panel" aria-label="Total Parcial do Pedido">
+    <div class="live-footer-content">
+      <div class="live-total-info">
+        <div class="live-total-label">
+          Total Parcial <span class="badge" id="footer-items-count">0 itens</span>
+        </div>
+        <div class="live-total-amount" id="footer-total-amount">R$ 0,00</div>
+      </div>
+      <button type="button" class="btn btn-primary live-footer-btn" onclick="switchTab('resumo')">
+        <span>Ver Resumo</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       5. Modal: Detalhes do Pedido do Histórico
+       ======================================================================== -->
+  <div class="modal-overlay" id="order-detail-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-order-title">Detalhes do Pedido</h3>
+        <button type="button" class="modal-close-btn" onclick="closeOrderDetailsModal()" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body" id="modal-order-body">
+        <!-- Populado dinamicamente -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btn-modal-print" onclick="printFromModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Imprimir / Salvar PDF
+        </button>
+        <button type="button" class="btn btn-primary" onclick="closeOrderDetailsModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       6. Contêiner de Notificações Toast
+       ======================================================================== -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       7. Folha A4 Exclusiva para Impressão / PDF Profissional
+       ======================================================================== -->
+  <div id="print-sheet" class="print-sheet" aria-hidden="true"></div>
+
+  <!-- JavaScript Principal -->
+  <script src="js/app.js?v=6"></script>
+</body>
+
+</html>

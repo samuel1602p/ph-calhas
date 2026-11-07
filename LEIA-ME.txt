@@ -1,0 +1,54 @@
+====================================================================
+               PH CALHAS.COM - SISTEMA DE ORÇAMENTOS RÁPIDOS
+====================================================================
+
+Parabéns! Você recebeu o sistema oficial da PH Calhas para cálculo
+e gerenciamento rápido de orçamentos.
+
+--------------------------------------------------------------------
+1. COMO INICIAR O SISTEMA
+--------------------------------------------------------------------
+- Basta dar dois cliques no arquivo:
+  👉 PH_Calhas.exe
+
+O sistema abrirá automaticamente como um aplicativo nativo em sua tela,
+com visual limpo, rápido e sem barras de navegação de sites.
+
+--------------------------------------------------------------------
+2. POSSO USAR DIRETO DO PENDRIVE OU COPIAR PARA O COMPUTADOR?
+--------------------------------------------------------------------
+- Ambas as opções funcionam perfeitamente!
+- Se preferir, você pode copiar a pasta inteira "PH_Calhas" para a sua
+  Área de Trabalho ou para a pasta Documentos.
+- Para criar um atalho na sua Área de Trabalho:
+  1. Clique com o botão direito sobre "PH_Calhas.exe".
+  2. Escolha "Enviar para" > "Área de trabalho (criar atalho)".
+
+--------------------------------------------------------------------
+3. PRECISA DE INTERNET?
+--------------------------------------------------------------------
+- NÃO! O sistema é 100% autônomo e funciona totalmente offline.
+- Apenas a função opcional de enviar mensagem pré-formatada para o
+  WhatsApp Web precisará de conexão quando você for utilizá-la.
+
+--------------------------------------------------------------------
+4. COMO IMPRIMIR OU SALVAR EM PDF?
+--------------------------------------------------------------------
+- Na aba "Resumo" ou no "Histórico de Pedidos", basta clicar no botão:
+  📄 [Imprimir / Salvar PDF]
+- Uma folha profissional formatada no padrão A4 será exibida pronta
+  para envio à sua impressora ou para salvar como arquivo PDF.
+
+--------------------------------------------------------------------
+5. COMO FECHAR O APLICATIVO?
+--------------------------------------------------------------------
+- Para fechar a janela, basta clicar no [X] no canto superior.
+- O sistema mantém um ícone corporativo da PH Calhas perto do relógio
+  do Windows (bandeja do sistema / system tray):
+  * Dê dois cliques no ícone para reabrir a janela a qualquer momento.
+  * Para encerrar completamente o sistema, clique com o botão direito
+    no ícone perto do relógio e selecione "Encerrar Aplicativo".
+
+--------------------------------------------------------------------
+© 2026 PH Calhas.com - Todos os direitos reservados.
+====================================================================
