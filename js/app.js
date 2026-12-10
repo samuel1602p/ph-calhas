@@ -8,24 +8,24 @@
 // ==========================================================================
 const FIXED_CATALOG = [
   // Categoria: Galvanizado: Chapa 26
-  { id: 'g26-10', category: 'Galvanizado: Chapa 26', name: 'Corte 10', price: 5.60, unit: 'm' },
+  { id: 'g26-10', category: 'Galvanizado: Chapa 26', name: 'Corte 10', price: 7.00, unit: 'm' },
   { id: 'g26-15', category: 'Galvanizado: Chapa 26', name: 'Corte 15', price: 9.00, unit: 'm' },
-  { id: 'g26-20', category: 'Galvanizado: Chapa 26', name: 'Corte 20', price: 11.20, unit: 'm' },
-  { id: 'g26-25', category: 'Galvanizado: Chapa 26', name: 'Corte 25', price: 14.00, unit: 'm' },
-  { id: 'g26-30', category: 'Galvanizado: Chapa 26', name: 'Corte 30', price: 16.80, unit: 'm' },
-  { id: 'g26-33', category: 'Galvanizado: Chapa 26', name: 'Corte 33', price: 18.50, unit: 'm' },
-  { id: 'g26-35', category: 'Galvanizado: Chapa 26', name: 'Corte 35', price: 19.60, unit: 'm' },
-  { id: 'g26-40', category: 'Galvanizado: Chapa 26', name: 'Corte 40', price: 22.40, unit: 'm' },
-  { id: 'g26-45', category: 'Galvanizado: Chapa 26', name: 'Corte 45', price: 25.20, unit: 'm' },
-  { id: 'g26-50', category: 'Galvanizado: Chapa 26', name: 'Corte 50', price: 28.00, unit: 'm' },
-  { id: 'g26-55', category: 'Galvanizado: Chapa 26', name: 'Corte 55', price: 30.80, unit: 'm' },
-  { id: 'g26-60', category: 'Galvanizado: Chapa 26', name: 'Corte 60', price: 33.60, unit: 'm' },
-  { id: 'g26-65', category: 'Galvanizado: Chapa 26', name: 'Corte 65', price: 36.40, unit: 'm' },
-  { id: 'g26-70', category: 'Galvanizado: Chapa 26', name: 'Corte 70', price: 39.20, unit: 'm' },
-  { id: 'g26-75', category: 'Galvanizado: Chapa 26', name: 'Corte 75', price: 42.00, unit: 'm' },
-  { id: 'g26-80', category: 'Galvanizado: Chapa 26', name: 'Corte 80', price: 44.80, unit: 'm' },
-  { id: 'g26-100', category: 'Galvanizado: Chapa 26', name: 'Corte 100', price: 56.00, unit: 'm' },
-  { id: 'g26-120', category: 'Galvanizado: Chapa 26', name: 'Corte 120', price: 67.20, unit: 'm' },
+  { id: 'g26-20', category: 'Galvanizado: Chapa 26', name: 'Corte 20', price: 11.50, unit: 'm' },
+  { id: 'g26-25', category: 'Galvanizado: Chapa 26', name: 'Corte 25', price: 14.50, unit: 'm' },
+  { id: 'g26-30', category: 'Galvanizado: Chapa 26', name: 'Corte 30', price: 17.30, unit: 'm' },
+  { id: 'g26-33', category: 'Galvanizado: Chapa 26', name: 'Corte 33', price: 19.20, unit: 'm' },
+  { id: 'g26-35', category: 'Galvanizado: Chapa 26', name: 'Corte 35', price: 20.20, unit: 'm' },
+  { id: 'g26-40', category: 'Galvanizado: Chapa 26', name: 'Corte 40', price: 23.30, unit: 'm' },
+  { id: 'g26-45', category: 'Galvanizado: Chapa 26', name: 'Corte 45', price: 26.00, unit: 'm' },
+  { id: 'g26-50', category: 'Galvanizado: Chapa 26', name: 'Corte 50', price: 29.00, unit: 'm' },
+  { id: 'g26-55', category: 'Galvanizado: Chapa 26', name: 'Corte 55', price: 32.00, unit: 'm' },
+  { id: 'g26-60', category: 'Galvanizado: Chapa 26', name: 'Corte 60', price: 34.80, unit: 'm' },
+  { id: 'g26-65', category: 'Galvanizado: Chapa 26', name: 'Corte 65', price: 37.60, unit: 'm' },
+  { id: 'g26-70', category: 'Galvanizado: Chapa 26', name: 'Corte 70', price: 40.45, unit: 'm' },
+  { id: 'g26-75', category: 'Galvanizado: Chapa 26', name: 'Corte 75', price: 44.00, unit: 'm' },
+  { id: 'g26-80', category: 'Galvanizado: Chapa 26', name: 'Corte 80', price: 46.20, unit: 'm' },
+  { id: 'g26-100', category: 'Galvanizado: Chapa 26', name: 'Corte 100', price: 58.00, unit: 'm' },
+  { id: 'g26-120', category: 'Galvanizado: Chapa 26', name: 'Corte 120', price: 69.50, unit: 'm' },
 
   // Categoria: Galvanizado: Chapa 28
   { id: 'g28-10', category: 'Galvanizado: Chapa 28', name: 'Corte 10', price: 5.40, unit: 'm' },
@@ -70,12 +70,17 @@ const FIXED_CATALOG = [
   // Categoria: Condutor
   { id: 'cond-28', category: 'Condutor', name: 'Corte 28', price: 20.15, unit: 'm' },
   { id: 'cond-33', category: 'Condutor', name: 'Corte 33', price: 22.20, unit: 'm' },
-  { id: 'cond-40', category: 'Condutor', name: 'Corte 40', price: 26.90, unit: 'm' },
-  { id: 'cond-45', category: 'Condutor', name: 'Corte 45', price: 30.25, unit: 'm' },
+  { id: 'cond-40', category: 'Condutor', name: 'Corte 40', price: 45.00, unit: 'm' },
+  { id: 'cond-45', category: 'Condutor', name: 'Corte 45', price: 47.00, unit: 'm' },
 
   // Categoria: Bocais
-  { id: 'bocal-3', category: 'Bocais', name: 'Bocal 3"', price: 4.00, unit: 'un' },
-  { id: 'bocal-4', category: 'Bocais', name: 'Bocal 4"', price: 6.00, unit: 'un' },
+  { id: 'bocal-3', category: 'Bocais', name: 'Bocal 3"', price: 7.50, unit: 'un' },
+  { id: 'bocal-4', category: 'Bocais', name: 'Bocal 4"', price: 8.00, unit: 'un' },
+  { id: 'bocal-6-150', category: 'Bocais', name: 'Bocal 6"', price: 12.00, unit: 'un' },
+  { id: 'bocal-ret-20', category: 'Bocais', name: 'Bocal Retangular 20cm', price: 16.00, unit: 'un' },
+  { id: 'bocal-ret-40', category: 'Bocais', name: 'Bocal Retangular 40cm', price: 32.00, unit: 'un' },
+  { id: 'bocal-afunilado', category: 'Bocais', name: 'Bocal Afunilado', price: 25.00, unit: 'un' },
+  { id: 'bocal-ret-redondo', category: 'Bocais', name: 'Bocal Retangular p/ Redondo', price: 30.00, unit: 'un' },
 
   // Categoria: Outros
   { id: 'out-sache-pu-unipro', category: 'Outros', name: 'Sachê PU Unipro', price: 27.00, unit: 'un' },
@@ -89,7 +94,8 @@ const FIXED_CATALOG = [
   { id: 'out-paraf-ag', category: 'Outros', name: 'Parafuso Agulha (1000)', price: 90.00, unit: 'un' },
   { id: 'out-paraf-broc', category: 'Outros', name: 'Parafuso Brocante', price: 90.00, unit: 'un' },
   { id: 'out-broca', category: 'Outros', name: 'Broca 6 Videa', price: 10.00, unit: 'un' },
-  { id: 'out-pu', category: 'Outros', name: 'PU', price: 24.00, unit: 'un' }
+  { id: 'out-pu', category: 'Outros', name: 'PU', price: 24.00, unit: 'un' },
+  { id: 'out-kit-paraf-bucha-100', category: 'Outros', name: 'Kit Parafuso c/ bucha (100)', price: 27.00, unit: 'un' }
 ];
 
 // ==========================================================================
@@ -1849,12 +1855,12 @@ function renderOrderHistory(filterText = null) {
   const filtered = history.filter(o => {
     if (!activeFilter) return true;
     const nameMatch = (o.clientName && o.clientName.toLowerCase().includes(filterLower)) ||
-                      (o.calheiroName && o.calheiroName.toLowerCase().includes(filterLower)) ||
-                      (o.caleiroName && o.caleiroName.toLowerCase().includes(filterLower));
+      (o.calheiroName && o.calheiroName.toLowerCase().includes(filterLower)) ||
+      (o.caleiroName && o.caleiroName.toLowerCase().includes(filterLower));
     const finalClientMatch = o.clientFinalName && o.clientFinalName.toLowerCase().includes(filterLower);
     const idMatch = o.id && o.id.toLowerCase().includes(filterLower);
     const docMatch = cleanFilterDigits.length >= 3 && (o.calheiroCpf || o.caleiroCpf) &&
-                     String(o.calheiroCpf || o.caleiroCpf).replace(/\D/g, '').includes(cleanFilterDigits);
+      String(o.calheiroCpf || o.caleiroCpf).replace(/\D/g, '').includes(cleanFilterDigits);
     return nameMatch || finalClientMatch || idMatch || docMatch;
   });
 
