@@ -73,6 +73,10 @@ const FIXED_CATALOG = [
   { id: 'cond-40', category: 'Condutor', name: 'Corte 40', price: 26.90, unit: 'm' },
   { id: 'cond-45', category: 'Condutor', name: 'Corte 45', price: 30.25, unit: 'm' },
 
+  // Categoria: Bocais
+  { id: 'bocal-3', category: 'Bocais', name: 'Bocal 3"', price: 4.00, unit: 'un' },
+  { id: 'bocal-4', category: 'Bocais', name: 'Bocal 4"', price: 6.00, unit: 'un' },
+
   // Categoria: Outros
   { id: 'out-sache-pu-unipro', category: 'Outros', name: 'Sachê PU Unipro', price: 27.00, unit: 'un' },
   { id: 'out-sache-pu-mastiflex', category: 'Outros', name: 'Sachê PU Mastiflex', price: 33.00, unit: 'un' },
