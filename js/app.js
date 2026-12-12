@@ -70,8 +70,12 @@ const FIXED_CATALOG = [
   // Categoria: Condutor
   { id: 'cond-28', category: 'Condutor', name: 'Corte 28', price: 20.15, unit: 'm' },
   { id: 'cond-33', category: 'Condutor', name: 'Corte 33', price: 22.20, unit: 'm' },
-  { id: 'cond-40', category: 'Condutor', name: 'Corte 40', price: 45.00, unit: 'm' },
-  { id: 'cond-45', category: 'Condutor', name: 'Corte 45', price: 47.00, unit: 'm' },
+  { id: 'cond-35', category: 'Condutor', name: 'Corte 35', price: 23.50, unit: 'm' },
+  { id: 'cond-40', category: 'Condutor', name: 'Corte 40', price: 27.00, unit: 'm' },
+  { id: 'cond-45', category: 'Condutor', name: 'Corte 45', price: 30.25, unit: 'm' },
+  { id: 'cond-50', category: 'Condutor', name: 'Corte 50', price: 33.60, unit: 'm' },
+  { id: 'cond-55', category: 'Condutor', name: 'Corte 55', price: 36.95, unit: 'm' },
+  { id: 'cond-60', category: 'Condutor', name: 'Corte 60', price: 40.30, unit: 'm' },
 
   // Categoria: Bocais
   { id: 'bocal-3', category: 'Bocais', name: 'Bocal 3"', price: 7.50, unit: 'un' },
