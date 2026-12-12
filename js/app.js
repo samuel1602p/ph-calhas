@@ -96,7 +96,7 @@ const FIXED_CATALOG = [
   { id: 'out-paraf-agulha-100', category: 'Outros', name: 'Parafuso agulha (100)', price: 15.00, unit: 'un' },
   { id: 'out-paraf-flangeado', category: 'Outros', name: 'Parafuso flangeado', price: 2.50, unit: 'un' },
   { id: 'out-paraf-ag', category: 'Outros', name: 'Parafuso Agulha (1000)', price: 90.00, unit: 'un' },
-  { id: 'out-paraf-broc', category: 'Outros', name: 'Parafuso Brocante', price: 90.00, unit: 'un' },
+  { id: 'out-paraf-broc', category: 'Outros', name: 'Parafuso Brocante (1000)', price: 90.00, unit: 'un' },
   { id: 'out-broca', category: 'Outros', name: 'Broca 6 Videa', price: 10.00, unit: 'un' },
   { id: 'out-pu', category: 'Outros', name: 'PU', price: 24.00, unit: 'un' },
   { id: 'out-kit-paraf-bucha-100', category: 'Outros', name: 'Kit Parafuso c/ bucha (100)', price: 27.00, unit: 'un' }
